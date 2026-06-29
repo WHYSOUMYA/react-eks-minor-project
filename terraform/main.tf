@@ -97,14 +97,21 @@ resource "aws_security_group" "eks_cluster" {
   name   = "cicd-eks-cluster-sg"
   vpc_id = aws_vpc.main.id
   ingress {
-    from_port = 443; to_port = 443; protocol = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
+  from_port   = 443
+  to_port     = 443
+  protocol    = "tcp"
+  cidr_blocks = ["0.0.0.0/0"]
+}
+ egress {
+  from_port   = 0
+  to_port     = 0
+  protocol    = "-1"
+  cidr_blocks = ["0.0.0.0/0"]
+}
+
+  tags = {
+    Name = "cicd-eks-sg"
   }
-  egress {
-    from_port = 0; to_port = 0; protocol = "-1"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-  tags = { Name = "cicd-eks-sg" }
 }
 
 # ─── IAM Roles ───────────────────────────────────────────────────────────────
@@ -156,7 +163,7 @@ resource "aws_iam_role_policy_attachment" "ecr_read" {
 resource "aws_eks_cluster" "main" {
   name     = var.cluster_name
   role_arn = aws_iam_role.eks_cluster.arn
-  version  = "1.29"
+  version  = "1.33"
 
   vpc_config {
     subnet_ids         = concat(aws_subnet.public[*].id, aws_subnet.private[*].id)

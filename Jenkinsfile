@@ -30,7 +30,7 @@ pipeline {
         stage('3. Install Dependencies') {
             steps {
                 dir('react-app') {
-                    sh 'npm ci'
+                    sh 'npm install'
                     echo " Dependencies installed"
                 }
             }

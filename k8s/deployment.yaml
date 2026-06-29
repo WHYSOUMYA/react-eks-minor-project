@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: cicd-react-app
-          image: sxumy4/cicd-react-app:IMAGE_TAG
+          image: sxumy4/cicd-react-app:latest
           ports:
             - containerPort: 80
           resources:
